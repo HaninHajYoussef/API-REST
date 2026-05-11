@@ -1,0 +1,48 @@
+replicaCount:
+  etudiantService: 2
+  gradingService: 1
+  notificationService: 1
+  authService: 1
+  frontend: 1
+
+images:
+  etudiantService:
+    repository: votre-username/etudiant-service
+    tag: "2.0"
+    pullPolicy: IfNotPresent
+  gradingService:
+    repository: votre-username/grading-service
+    tag: "2.0"
+    pullPolicy: IfNotPresent
+  notificationService:
+    repository: votre-username/notification-service
+    tag: "2.0"
+    pullPolicy: IfNotPresent
+  authService:
+    repository: votre-username/auth-service
+    tag: "2.0"
+    pullPolicy: IfNotPresent
+  frontend:
+    repository: votre-username/frontend
+    tag: "2.0"
+    pullPolicy: IfNotPresent
+
+postgres:
+  storage: 1Gi
+  database: etudiants_db
+  user: postgres
+  password: postgres
+
+mongodb:
+  storage: 1Gi
+
+ingress:
+  host: projet-etudiants.local
+  enabled: true
+
+kafka:
+  brokers: kafka:9092
+
+redis:
+  host: redis
+  port: 6379
